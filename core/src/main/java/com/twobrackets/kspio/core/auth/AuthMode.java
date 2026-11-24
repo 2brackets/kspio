@@ -1,4 +1,4 @@
-package com.twobrackets.sendhush.core.auth;
+package com.twobrackets.kspio.core.auth;
 
 public enum AuthMode {
     LOCAL,

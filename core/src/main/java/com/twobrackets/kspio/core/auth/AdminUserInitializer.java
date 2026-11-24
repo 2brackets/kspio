@@ -1,0 +1,51 @@
+package com.twobrackets.kspio.core.auth;
+
+import com.twobrackets.kspio.core.user.Role;
+import com.twobrackets.kspio.core.user.UserEntity;
+import com.twobrackets.kspio.core.user.UserRepository;
+import org.jspecify.annotations.NonNull;
+import org.springframework.boot.ApplicationArguments;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Component;
+import org.springframework.util.StringUtils;
+
+import java.util.Locale;
+
+@Component
+public class AdminUserInitializer implements ApplicationRunner {
+
+    private final AuthProperties authProperties;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    public AdminUserInitializer(AuthProperties authProperties,
+                                UserRepository userRepository,
+                                PasswordEncoder passwordEncoder) {
+        this.authProperties = authProperties;
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    @Override
+    public void run(@NonNull ApplicationArguments args) {
+        if (authProperties.getMode() == AuthMode.KEYCLOAK || userRepository.count() > 0) {
+            return;
+        }
+        String email = authProperties.getAdminEmail();
+        String password = authProperties.getAdminPassword();
+        if (!StringUtils.hasText(email) || !StringUtils.hasText(password)) {
+            throw new IllegalStateException(
+                    "Set ADMIN_USER_EMAIL and ADMIN_USER_PASSWORD to create the first admin user.");
+        }
+        userRepository.save(
+                new UserEntity(
+                        email.trim().toLowerCase(Locale.ROOT),
+                        null,
+                        null,
+                        passwordEncoder.encode(password),
+                        Role.ADMIN
+                )
+        );
+    }
+}

@@ -1,5 +1,6 @@
-package com.twobrackets.sendhush.core.auth;
+package com.twobrackets.kspio.core.auth;
 
+import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -22,5 +23,10 @@ public class AuthConfigController {
                         .getMode()
                         .name()
                         .toLowerCase(Locale.ROOT));
+    }
+
+    @GetMapping("/csrf")
+    public CsrfToken csrf(CsrfToken csrfToken) {
+        return csrfToken;
     }
 }

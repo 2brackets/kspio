@@ -1,4 +1,4 @@
-package com.twobrackets.sendhush.core;
+package com.twobrackets.kspio.core;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

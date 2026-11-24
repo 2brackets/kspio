@@ -2,7 +2,7 @@ spring:
   application:
     name: core
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/sendhush}
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/kspio}
     username: ${DB_USERNAME:sendhush}
     password: ${DB_PASSWORD:admin}
 
@@ -11,3 +11,5 @@ app:
   description: Core application configuration
   auth:
     mode: ${AUTH_MODE:local}
+    admin-email: ${ADMIN_USER_EMAIL:h.skogsberg89@gmail.com}
+    admin-password: ${ADMIN_USER_PASSWORD:admin}
