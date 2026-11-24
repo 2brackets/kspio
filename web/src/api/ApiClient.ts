@@ -3,6 +3,11 @@ export type ApiParams = Record<
   string | number | boolean | null | undefined
 >
 
+type CsrfToken = {
+  headerName: string
+  token: string
+}
+
 export class ApiError extends Error {
   readonly status: number
 
@@ -40,6 +45,14 @@ export class ApiClient {
     return this.request<TResponse>('PUT', endpoint, params, body)
   }
 
+  patch<TResponse>(
+    endpoint: string,
+    body: unknown,
+    params?: ApiParams,
+  ): Promise<TResponse> {
+    return this.request<TResponse>('PATCH', endpoint, params, body)
+  }
+
   delete<TResponse>(endpoint: string, params?: ApiParams): Promise<TResponse> {
     return this.request<TResponse>('DELETE', endpoint, params)
   }
@@ -61,9 +74,19 @@ export class ApiClient {
       }
     }
 
+    const headers = new Headers()
+    if (body !== undefined) {
+      headers.set('Content-Type', 'application/json')
+    }
+
+    if (!['GET', 'HEAD', 'OPTIONS', 'TRACE'].includes(method)) {
+      const csrf = await this.get<CsrfToken>('/api/auth/csrf')
+      headers.set(csrf.headerName, csrf.token)
+    }
+
     const response = await fetch(url, {
       method,
-      headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+      headers,
       body: body === undefined ? undefined : JSON.stringify(body),
     })
 

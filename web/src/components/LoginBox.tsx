@@ -1,18 +1,37 @@
 import { LuLogIn, LuHandMetal, LuSend, LuKeyRound } from 'react-icons/lu'
+import { type SubmitEvent } from 'react'
+import type { LoginRequest } from '../api/AuthApi'
 
 export type AuthMode = 'local' | 'keycloak' | 'open'
 
 type LoginBoxProps = {
   mode: AuthMode
+  onLogin: (credentials: LoginRequest) => void
+  isSubmitting: boolean
 }
 
 type LoginFormProps = {
   submitLabel: string
+  onLogin: (credentials: LoginRequest) => void
+  isSubmitting: boolean
 }
 
-function LoginForm({ submitLabel }: LoginFormProps) {
+function LoginForm({ submitLabel, onLogin, isSubmitting }: LoginFormProps) {
+
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault()
+
+    const formData = new FormData(event.currentTarget)
+    const email = formData.get('email')
+    const password = formData.get('password')
+
+    if (typeof email !== 'string' || typeof password !== 'string') return
+
+    onLogin({ email, password })
+  }
+
   return (
-    <form className="flex flex-col gap-4">
+    <form  onSubmit={handleSubmit} className="flex flex-col gap-4">
       <label className="form-control w-full">
         <span className="label-text mb-2">Email</span>
         <input
@@ -35,15 +54,19 @@ function LoginForm({ submitLabel }: LoginFormProps) {
           required
         />
       </label>
-      <button type="submit" className="btn btn-accent w-full text-white">
-        <LuLogIn className="h-5 w-5" />
-        {submitLabel}
+      <button type="submit" disabled={isSubmitting} className="btn btn-accent w-full text-white disabled:bg-accent disabled:text-white">
+        {isSubmitting ? (
+          <span className="loading loading-spinner loading-sm" aria-hidden="true" />
+        ) : (
+          <LuLogIn className="h-5 w-5" />
+        )}
+        {isSubmitting ? 'Signing in…' : submitLabel}
       </button>
     </form>
   )
 }
 
-function LoginBox({ mode }: LoginBoxProps) {
+function LoginBox({ mode, onLogin, isSubmitting }: LoginBoxProps) {
   const isOpenMode = mode === 'open'
   const isKeycloakMode = mode === 'keycloak'
 
@@ -68,17 +91,25 @@ function LoginBox({ mode }: LoginBoxProps) {
                 Sign in as admin
               </summary>
               <div className="collapse-content">
-                <LoginForm submitLabel="Sign in as admin" />
+                <LoginForm
+                  submitLabel="Sign in as admin"
+                  onLogin={onLogin}
+                  isSubmitting={isSubmitting}
+                />
               </div>
             </details>
           </div>
         ) : isKeycloakMode ? (
-          <button type="button" className="btn btn-accent w-full text-white">
+          <button type="button" className="btn btn-accent w-full text-white ">
             <LuKeyRound className="h-5 w-5" />
             Sign in with Keycloak
           </button>
         ) : (
-          <LoginForm submitLabel="Sign in" />
+          <LoginForm
+            submitLabel="Sign in"
+            onLogin={onLogin}
+            isSubmitting={isSubmitting}
+          />
         )}
       </div>
     </section>
