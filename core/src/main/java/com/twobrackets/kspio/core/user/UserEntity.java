@@ -52,7 +52,12 @@ public class UserEntity {
      * @param passwordHash the hashed password
      * @param role the user's role
      */
-    public UserEntity(final String email, final String firstName, final String lastName, final String passwordHash, final Role role) {
+    public UserEntity(
+        final String email,
+        final String firstName,
+        final String lastName,
+        final String passwordHash,
+        final Role role) {
         this.email = email;
         this.firstName = firstName;
         this.lastName = lastName;

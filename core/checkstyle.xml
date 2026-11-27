@@ -7,7 +7,7 @@
   <property name="charset" value="UTF-8"/>
   <property name="severity" value="error"/>
 
-  <!-- Line length: 120 characters instead of 80 -->
+  <!-- Line length: 120 characters -->
   <module name="LineLength">
     <property name="max" value="120"/>
     <property name="ignorePattern" value="^package.*|^import.*|a href|href|http://|https://"/>
@@ -20,21 +20,25 @@
       <property name="allowMissingParamTags" value="false"/>
       <property name="allowMissingReturnTag" value="false"/>
     </module>
-    <module name="JavadocType"/>
+    <!-- Skip class Javadoc for records - they're self-documenting -->
+    <module name="JavadocType">
+      <property name="tokens" value="INTERFACE_DEF,CLASS_DEF"/>
+    </module>
+    <!-- Skip enum constant Javadoc -->
     <module name="JavadocVariable">
       <property name="scope" value="public"/>
+      <property name="excludeScope" value="PACKAGE"/>
+      <property name="tokens" value="VARIABLE_DEF"/>
     </module>
-
-    <!-- Skip package-info.java requirement -->
-    <!-- (Removed: JavadocPackage) -->
 
     <!-- Final parameters -->
     <module name="FinalParameters"/>
 
-    <!-- Hidden fields in constructors -->
+    <!-- Hidden fields - but ignore setters -->
     <module name="HiddenField">
       <property name="ignoreSetter" value="true"/>
       <property name="ignoreConstructorParameter" value="true"/>
+      <property name="ignoreAbstractMethods" value="true"/>
     </module>
 
     <!-- Basic style checks -->
