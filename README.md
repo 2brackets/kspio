@@ -2,41 +2,43 @@
   <img src="web/src/assets/logo.png" alt="Kspio Logo" width="200">
 </div>
 
-![Lint](https://github.com/2brackets/kspio/actions/workflows/lint.yml/badge.svg)
-![Test](https://github.com/2brackets/kspio/actions/workflows/test-core.yml/badge.svg)
+[![Testing](https://github.com/2brackets/kspio/actions/workflows/ci.yml/badge.svg)](https://github.com/2brackets/kspio/actions/workflows/ci.yml)
 
 # Kspio
 
-A self-hosted platform for securely sharing secrets, passwords and sensitive information. End-to-end encrypted, with one-time links and automatic expiration. Built for privacy, simplicity and control.
+A self-hosted user-management application built with React, Spring Boot and PostgreSQL.
 
-## 🚀 Features
+## Features
 
-- 🔐 End-to-end encrypted secret sharing
-- 🔗 One-time links with automatic expiration
-- 🛡️ Self-hosted for complete control
-- 🎨 Modern, responsive UI
-- 🔑 Secure authentication
-- 👥 Multi-user support with admin panel
+- 🔑 Local sign-in with user and admin roles
+- 👥 Admin tools to create, search, update and delete users
+- 👤 Profile management for names, email addresses and passwords
+- 🛡️ Self-hosted with PostgreSQL storage
+- 🎨 Responsive React interface
 
-## 🏗️ Architecture
+## Architecture
 
 - **Frontend:** React + TypeScript + Vite + Tailwind CSS
 - **Backend:** Java Spring Boot
 - **Database:** PostgreSQL
 - **Containerization:** Docker & Docker Compose
 
-## 📋 Prerequisites
+## Prerequisites
 
 - Docker & Docker Compose
 - Node.js 20+ (for local development)
 - Java 21+ (for local development)
 - Maven 3.9+ (for local development)
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Using Docker Compose (Recommended)
 
+Copy the example environment file and replace the sample passwords before starting:
+
 ```bash
+cp .env.example .env
+
 # Start all services
 docker compose --env-file .env -f deploy/docker/compose.dev.yaml up -d
 
@@ -55,53 +57,65 @@ docker-dev up -d
 
 ### Local Development
 
-```bash
-# Install dependencies
-cd web && npm install
-cd ../core && mvn clean install
-
-# Run web dev server
-cd web && npm run dev
-
-# Run core (requires PostgreSQL)
-cd core && mvn spring-boot:run
-```
-
-## 🧪 Testing & Linting
+Start PostgreSQL first using the database service from the development Compose file:
 
 ```bash
-# Lint code
-cd web && npm run lint
-cd core && mvn checkstyle:check
-
-# Run tests
-cd core && mvn test
+docker compose --env-file .env -f deploy/docker/compose.dev.yaml up -d db
 ```
 
-## 📁 Project Structure
+Run the web app in one terminal:
 
+```bash
+cd web
+npm ci
+npm run dev
 ```
+
+Run the backend in another terminal from the project root. Export the environment variables from `.env` before starting it:
+
+```bash
+set -a
+. ./.env
+set +a
+cd core
+mvn spring-boot:run
+```
+
+## Testing and Linting
+
+Run web checks from the `web` directory:
+```bash
+npm test
+npm run lint
+npx prettier --check .
+```
+
+Core tests require PostgreSQL on `localhost:5432`. Start the Compose database and export the environment variables from `.env` as shown above, then run from the `core` directory:
+
+```bash
+mvn test
+mvn checkstyle:check
+```
+
+## Project Structure
+
+```text
 kspio/
-├── web/              # Frontend (React + Vite)
-├── core/             # Backend (Spring Boot)
-├── database/         # Database migrations
-├── cli/              # CLI tools
-├── deploy/docker/    # Docker Compose configs
-├── env/              # Environment variables
-├── .github/workflows # CI/CD pipelines
-└── Dockerfile        # Multi-stage build
+├── .github/workflows/ # GitHub Actions
+├── core/              # Spring Boot backend and Flyway migrations
+├── deploy/docker/     # Docker Compose configuration
+├── web/               # React frontend
+├── .env.example       # Environment variable template
+└── Dockerfile         # Multi-stage build
 ```
 
-## 🔄 CI/CD
+## CI/CD
 
-This project uses GitHub Actions for automated testing and linting:
+The **Testing** GitHub Actions workflow runs on pushes and pull requests to `main` and `develop`. It runs ESLint, Prettier and Checkstyle first, then runs Core and Web tests in parallel. The Core job starts a PostgreSQL 17 service for its tests.
 
-- **Lint Workflow** - Runs ESLint and Maven checkstyle
-- **Test Workflow** - Runs unit tests (triggered after lint passes)
+## Environment Variables
 
-## 📝 Environment Variables
-
-Create a `.env` file in the root directory:
+Copy `.env.example` to `.env` in the project root and replace the sample passwords:
 
 ```env
 DB_USERNAME=kspio
@@ -113,18 +127,18 @@ ADMIN_USER_EMAIL=your@email.com
 ADMIN_USER_PASSWORD=your_password
 ```
 
-## 🤝 Contributing
+## Contributing
 
 Pull requests are welcome! Please ensure:
 - Code passes linting
 - Tests pass
 - Commits follow conventional commits
 
-## 📄 License
+## License
 
 See [LICENSE](LICENSE) file for details.
 
-## 👥 Authors
+## Authors
 
 - **2brackets** - Initial work and maintenance
 
