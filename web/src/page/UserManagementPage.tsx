@@ -51,8 +51,7 @@ function UserManagementPage({ onToast }: UserManagementPageProps) {
   }
 
   const visibleUsers = users.filter((user) => {
-    const matchesRole =
-      roleFilter === 'ALL' || user.role === roleFilter
+    const matchesRole = roleFilter === 'ALL' || user.role === roleFilter
     const searchText = search.trim().toLowerCase()
     const fullName = [user.firstName, user.lastName]
       .filter(Boolean)
@@ -71,7 +70,7 @@ function UserManagementPage({ onToast }: UserManagementPageProps) {
     <main className="flex flex-1 p-4 md:p-8">
       <section className="mx-auto w-full max-w-4xl">
         <h1 className="mb-6 flex items-center gap-3 text-2xl font-bold">
-          <LuUsers className="h-7 w-7 text-accent" />
+          <LuUsers className="text-accent h-7 w-7" />
           User management
         </h1>
 
@@ -113,7 +112,13 @@ function UserManagementPage({ onToast }: UserManagementPageProps) {
         ) : (
           <div className="flex flex-col gap-3">
             {visibleUsers.map((user) => (
-              <UserCard key={user.id} user={user} onRoleChanged={handleRoleChanged} onUserDeleted={handleUserDeleted} onToast={onToast} />
+              <UserCard
+                key={user.id}
+                user={user}
+                onRoleChanged={handleRoleChanged}
+                onUserDeleted={handleUserDeleted}
+                onToast={onToast}
+              />
             ))}
           </div>
         )}

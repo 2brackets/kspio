@@ -3,9 +3,9 @@ import { LuUser } from 'react-icons/lu'
 export type AvatarSize = 'SMALL' | 'MEDIUM' | 'LARGE'
 
 type UserAvatarProps = {
-    firstName: string | null
-    lastName: string | null
-    size: AvatarSize
+  firstName: string | null
+  lastName: string | null
+  size: AvatarSize
 }
 
 const sizeClasses: Record<AvatarSize, string> = {
@@ -20,17 +20,20 @@ const iconSizeClasses: Record<AvatarSize, string> = {
   LARGE: 'h-10 w-10',
 }
 
-function UserAvatar({firstName, lastName, size}: UserAvatarProps) {
-    const initials = `${firstName?.trim().charAt(0) ?? ''}${lastName?.trim().charAt(0) ?? ''}`.toUpperCase()
-    return (
-        <span
-          className={`inline-flex items-center justify-center rounded-full bg-accent font-semibold text-white ${sizeClasses[size]}`}
-          role="img"
-          aria-label={initials ? `User initials ${initials}` : 'User avatar'}
-        >
-          {initials || <LuUser className={iconSizeClasses[size]} aria-hidden="true" />}
-        </span>
-      )
+function UserAvatar({ firstName, lastName, size }: UserAvatarProps) {
+  const initials =
+    `${firstName?.trim().charAt(0) ?? ''}${lastName?.trim().charAt(0) ?? ''}`.toUpperCase()
+  return (
+    <span
+      className={`bg-accent inline-flex items-center justify-center rounded-full font-semibold text-white ${sizeClasses[size]}`}
+      role="img"
+      aria-label={initials ? `User initials ${initials}` : 'User avatar'}
+    >
+      {initials || (
+        <LuUser className={iconSizeClasses[size]} aria-hidden="true" />
+      )}
+    </span>
+  )
 }
 
 export default UserAvatar

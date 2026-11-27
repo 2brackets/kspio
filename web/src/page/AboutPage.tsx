@@ -9,33 +9,39 @@ function AboutPage() {
 
   return (
     <main className="flex flex-1 items-center justify-center p-4">
-      <section className="card w-full max-w-md border border-base-300 bg-base-100 shadow-xl">
-        <div className="card-body items-center text-center gap-4">
+      <section className="card border-base-300 bg-base-100 w-full max-w-md border shadow-xl">
+        <div className="card-body items-center gap-4 text-center">
           <img src={logo} alt="Kspio" className="h-16 w-auto" />
 
           <div className="divider my-2" />
 
           <div className="w-full space-y-4">
-            <div className="rounded-lg bg-base-200 p-4 text-left">
+            <div className="bg-base-200 rounded-lg p-4 text-left">
               <div className="flex items-center gap-2">
-                <LuBox className="h-4 w-4 text-warning" />
-                <p className="text-xs text-base-content/50 uppercase tracking-wider">App Version</p>
+                <LuBox className="text-warning h-4 w-4" />
+                <p className="text-base-content/50 text-xs tracking-wider uppercase">
+                  App Version
+                </p>
               </div>
               <p className="font-mono text-sm font-semibold">{appVersion}</p>
             </div>
 
-            <div className="rounded-lg bg-base-200 p-4 text-left">
+            <div className="bg-base-200 rounded-lg p-4 text-left">
               <div className="flex items-center gap-2">
-                <LuPackage className="h-4 w-4 text-info" />
-                <p className="text-xs text-base-content/50 uppercase tracking-wider">Web Version</p>
+                <LuPackage className="text-info h-4 w-4" />
+                <p className="text-base-content/50 text-xs tracking-wider uppercase">
+                  Web Version
+                </p>
               </div>
               <p className="font-mono text-sm font-semibold">{webVersion}</p>
             </div>
 
-            <div className="rounded-lg bg-base-200 p-4 text-left">
+            <div className="bg-base-200 rounded-lg p-4 text-left">
               <div className="flex items-center gap-2">
-                <LuServer className="h-4 w-4 text-success" />
-                <p className="text-xs text-base-content/50 uppercase tracking-wider">Core Version</p>
+                <LuServer className="text-success h-4 w-4" />
+                <p className="text-base-content/50 text-xs tracking-wider uppercase">
+                  Core Version
+                </p>
               </div>
               <p className="font-mono text-sm font-semibold">{coreVersion}</p>
             </div>
@@ -53,7 +59,7 @@ function AboutPage() {
             View on GitHub
           </a>
 
-          <p className="text-xs text-base-content/50">
+          <p className="text-base-content/50 text-xs">
             © 2026 2brackets. All rights reserved.
           </p>
         </div>

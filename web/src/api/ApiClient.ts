@@ -32,7 +32,7 @@ export class ApiClient {
   post<TResponse>(
     endpoint: string,
     body: unknown,
-    params?: ApiParams,
+    params?: ApiParams
   ): Promise<TResponse> {
     return this.request<TResponse>('POST', endpoint, params, body)
   }
@@ -40,7 +40,7 @@ export class ApiClient {
   put<TResponse>(
     endpoint: string,
     body: unknown,
-    params?: ApiParams,
+    params?: ApiParams
   ): Promise<TResponse> {
     return this.request<TResponse>('PUT', endpoint, params, body)
   }
@@ -48,7 +48,7 @@ export class ApiClient {
   patch<TResponse>(
     endpoint: string,
     body: unknown,
-    params?: ApiParams,
+    params?: ApiParams
   ): Promise<TResponse> {
     return this.request<TResponse>('PATCH', endpoint, params, body)
   }
@@ -61,11 +61,11 @@ export class ApiClient {
     method: string,
     endpoint: string,
     params?: ApiParams,
-    body?: unknown,
+    body?: unknown
   ): Promise<TResponse> {
     const url = new URL(
       `${this.baseUrl}/${endpoint.replace(/^\/+/, '')}`,
-      window.location.origin,
+      window.location.origin
     )
 
     for (const [key, value] of Object.entries(params ?? {})) {
@@ -98,7 +98,7 @@ export class ApiClient {
       return undefined as TResponse
     }
 
-    return await response.json() as TResponse
+    return (await response.json()) as TResponse
   }
 }
 

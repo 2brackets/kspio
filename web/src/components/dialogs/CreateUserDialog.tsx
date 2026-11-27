@@ -14,11 +14,7 @@ type CreateUserDialogProps = {
   onCreated: (user: AdminUser) => void
 }
 
-function CreateUserDialog({
-  open,
-  onClose,
-  onCreated,
-}: CreateUserDialogProps) {
+function CreateUserDialog({ open, onClose, onCreated }: CreateUserDialogProps) {
   const [email, setEmail] = useState('')
   const [firstName, setFirstName] = useState('')
   const [lastName, setLastName] = useState('')
@@ -65,7 +61,10 @@ function CreateUserDialog({
     } catch (submitError) {
       if (submitError instanceof ApiError && submitError.status === 409) {
         setError('A user with this email already exists.')
-      } else if (submitError instanceof ApiError && submitError.status === 400) {
+      } else if (
+        submitError instanceof ApiError &&
+        submitError.status === 400
+      ) {
         setError('Check that all fields contain valid values.')
       } else {
         setError('Could not create the user. Please try again.')
@@ -88,10 +87,10 @@ function CreateUserDialog({
         {created ? (
           <>
             <h2 className="flex items-center gap-2 text-lg font-bold">
-              <LuUserPlus className="h-6 w-6 text-accent" />
+              <LuUserPlus className="text-accent h-6 w-6" />
               User created
             </h2>
-            <p className="mt-3 text-sm text-base-content/70">
+            <p className="text-base-content/70 mt-3 text-sm">
               Copy this temporary password and send it to {created.user.email}.
               It is only returned once.
             </p>
@@ -123,7 +122,7 @@ function CreateUserDialog({
         ) : (
           <>
             <h2 className="flex items-center gap-2 text-lg font-bold">
-              <LuUserPlus className="h-6 w-6 text-accent" />
+              <LuUserPlus className="text-accent h-6 w-6" />
               Add user
             </h2>
             <form className="mt-4 flex flex-col gap-4" onSubmit={handleSubmit}>

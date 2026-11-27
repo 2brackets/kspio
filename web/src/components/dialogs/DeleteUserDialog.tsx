@@ -28,14 +28,15 @@ function DeleteUserDialog({
   return (
     <div className="modal modal-open" role="dialog" aria-modal="true">
       <div className="modal-box max-w-sm">
-        <h2 className="flex items-center gap-2 text-lg font-bold text-error">
+        <h2 className="text-error flex items-center gap-2 text-lg font-bold">
           <LuTrash2 className="h-6 w-6" />
           Delete user?
         </h2>
 
-        <p className="mt-4 text-sm text-base-content/70">
-          Are you sure you want to delete <span className="font-semibold">{userName}</span>? 
-          This cannot be undone.
+        <p className="text-base-content/70 mt-4 text-sm">
+          Are you sure you want to delete{' '}
+          <span className="font-semibold">{userName}</span>? This cannot be
+          undone.
         </p>
 
         <label className="mt-6 flex items-center gap-3">
@@ -46,7 +47,7 @@ function DeleteUserDialog({
             className="checkbox checkbox-sm"
             aria-label={`Confirm deletion of ${userName}`}
           />
-          <span className="text-sm text-base-content/70">
+          <span className="text-base-content/70 text-sm">
             I understand, delete {userName}
           </span>
         </label>

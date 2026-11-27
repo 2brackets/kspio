@@ -26,6 +26,9 @@ jobs:
       - name: Lint Web (ESLint)
         run: cd web && npm run lint
 
+      - name: Format Check Web (Prettier)
+        run: cd web && npx prettier --check .
+
       - name: Setup Maven
         uses: actions/setup-java@v4
         with:

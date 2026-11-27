@@ -41,7 +41,9 @@ function ChangePasswordRequiredPage({
       onPasswordChanged(null)
     } catch (err) {
       if (err instanceof ApiError && err.status === 400) {
-        setError('Current password is incorrect or the new password is invalid.')
+        setError(
+          'Current password is incorrect or the new password is invalid.'
+        )
       } else {
         setError('Could not change your password. Please try again.')
       }
@@ -52,14 +54,15 @@ function ChangePasswordRequiredPage({
 
   return (
     <main className="flex flex-1 items-center justify-center p-4">
-      <section className="card w-full max-w-md border border-base-300 bg-base-100 shadow-xl">
+      <section className="card border-base-300 bg-base-100 w-full max-w-md border shadow-xl">
         <div className="card-body gap-4">
           <div className="flex items-center gap-3">
-            <LuKeyRound className="h-6 w-6 text-warning" />
+            <LuKeyRound className="text-warning h-6 w-6" />
             <div>
               <h1 className="card-title text-lg">Change Your Password</h1>
-              <p className="text-sm text-base-content/70">
-                This is your first login. Please change your password before continuing. You will need to log in again after changing it.
+              <p className="text-base-content/70 text-sm">
+                This is your first login. Please change your password before
+                continuing. You will need to log in again after changing it.
               </p>
             </div>
           </div>

@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react'
 import { apiClient, ApiError } from '../api/ApiClient'
-import { getCurrentUser, login, type LoginRequest, type LoginResponse} from '../api/AuthApi'
+import {
+  getCurrentUser,
+  login,
+  type LoginRequest,
+  type LoginResponse,
+} from '../api/AuthApi'
 import LoginBox, { type AuthMode } from '../components/LoginBox'
 import AuthStatusBox from '../components/AuthStatusBox'
 import { LuCircleAlert } from 'react-icons/lu'
@@ -53,11 +58,12 @@ function LoginPage({ onLoginSuccess }: LoginPageProps) {
       await login(credentials)
       const currentUser = await getCurrentUser()
       onLoginSuccess(currentUser)
-    } catch(error) {
+    } catch (error) {
       setLoginError(
-      error instanceof ApiError && error.status === 401
-        ? 'Invalid email or password.'
-        : 'Unable to sign in right now. Please try again.')
+        error instanceof ApiError && error.status === 401
+          ? 'Invalid email or password.'
+          : 'Unable to sign in right now. Please try again.'
+      )
     } finally {
       const elapsed = Date.now() - startedAt
       await wait(Math.max(0, 500 - elapsed))
@@ -80,7 +86,7 @@ function LoginPage({ onLoginSuccess }: LoginPageProps) {
           setError(
             error instanceof Error
               ? error.message
-              : 'Failed to load authentication mode. Please try again later.',
+              : 'Failed to load authentication mode. Please try again later.'
           )
         }
       })
@@ -105,7 +111,11 @@ function LoginPage({ onLoginSuccess }: LoginPageProps) {
         <AuthStatusBox status="error" message={error} />
       ) : mode ? (
         <div className="flex flex-col items-center gap-3">
-          <LoginBox mode={mode} onLogin={handleLogin} isSubmitting={isSubmitting}/>
+          <LoginBox
+            mode={mode}
+            onLogin={handleLogin}
+            isSubmitting={isSubmitting}
+          />
           {loginError && (
             <div className="alert alert-error w-full max-w-sm" role="alert">
               <LuCircleAlert className="h-5 w-5 shrink-0" />

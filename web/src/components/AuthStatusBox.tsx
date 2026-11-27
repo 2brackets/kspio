@@ -1,14 +1,13 @@
 import { LuCircleAlert } from 'react-icons/lu'
 
 type AuthStatusBoxProps =
-  | { status: 'loading' }
-  | { status: 'error'; message?: string }
+  { status: 'loading' } | { status: 'error'; message?: string }
 
 function AuthStatusBox(props: AuthStatusBoxProps) {
   if (props.status === 'loading') {
     return (
       <section
-        className="card w-full max-w-sm border border-base-300 bg-base-100 shadow-xl"
+        className="card border-base-300 bg-base-100 w-full max-w-sm border shadow-xl"
         role="status"
         aria-live="polite"
       >
@@ -22,12 +21,12 @@ function AuthStatusBox(props: AuthStatusBoxProps) {
 
   return (
     <section
-      className="card w-full max-w-sm border border-error/50 bg-base-100 shadow-xl"
+      className="card border-error/50 bg-base-100 w-full max-w-sm border shadow-xl"
       role="alert"
     >
       <div className="card-body items-center text-center">
         <h2 className="card-title">
-          <LuCircleAlert className="h-6 w-6 text-error" />
+          <LuCircleAlert className="text-error h-6 w-6" />
           Couldn’t load sign-in options
         </h2>
         <p className="text-base-content/70">

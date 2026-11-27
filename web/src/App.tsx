@@ -77,11 +77,7 @@ function App() {
 
   return (
     <div className="flex min-h-svh flex-col">
-      <Navbar 
-        user={user}
-        onLogout={handleLogout}
-        logoutError={logoutError}
-      />
+      <Navbar user={user} onLogout={handleLogout} logoutError={logoutError} />
       {checkingSession ? (
         <div className="flex flex-1 items-center justify-center p-4">
           <AuthStatusBox status="loading" />
@@ -140,15 +136,18 @@ function App() {
           <Route
             path="/admin/users"
             element={
-              user?.role === 'ADMIN' && !user.mustChangePassword
-                ? <UserManagementPage onToast={(message, type = 'success') => setToast({ message, type })} />
-                : <Navigate to="/" replace />
+              user?.role === 'ADMIN' && !user.mustChangePassword ? (
+                <UserManagementPage
+                  onToast={(message, type = 'success') =>
+                    setToast({ message, type })
+                  }
+                />
+              ) : (
+                <Navigate to="/" replace />
+              )
             }
           />
-          <Route
-            path="/about"
-            element={<AboutPage />}
-          />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       )}

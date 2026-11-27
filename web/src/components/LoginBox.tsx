@@ -17,7 +17,6 @@ type LoginFormProps = {
 }
 
 function LoginForm({ submitLabel, onLogin, isSubmitting }: LoginFormProps) {
-
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
 
@@ -31,7 +30,7 @@ function LoginForm({ submitLabel, onLogin, isSubmitting }: LoginFormProps) {
   }
 
   return (
-    <form  onSubmit={handleSubmit} className="flex flex-col gap-4">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <label className="form-control w-full">
         <span className="label-text mb-2">Email</span>
         <input
@@ -54,9 +53,16 @@ function LoginForm({ submitLabel, onLogin, isSubmitting }: LoginFormProps) {
           required
         />
       </label>
-      <button type="submit" disabled={isSubmitting} className="btn btn-accent w-full text-white disabled:bg-accent disabled:text-white">
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        className="btn btn-accent disabled:bg-accent w-full text-white disabled:text-white"
+      >
         {isSubmitting ? (
-          <span className="loading loading-spinner loading-sm" aria-hidden="true" />
+          <span
+            className="loading loading-spinner loading-sm"
+            aria-hidden="true"
+          />
         ) : (
           <LuLogIn className="h-5 w-5" />
         )}
@@ -72,13 +78,13 @@ function LoginBox({ mode, onLogin, isSubmitting }: LoginBoxProps) {
 
   return (
     <section
-      className="card w-full max-w-sm border border-base-300 bg-base-100 shadow-xl"
+      className="card border-base-300 bg-base-100 w-full max-w-sm border shadow-xl"
       data-auth-mode={mode}
     >
       <div className="card-body">
         <h2 className="card-title">
-            <LuHandMetal className="h-6 w-6 text-accent" />
-            Welcome
+          <LuHandMetal className="text-accent h-6 w-6" />
+          Welcome
         </h2>
         {isOpenMode ? (
           <div className="flex flex-col gap-3">
@@ -86,7 +92,7 @@ function LoginBox({ mode, onLogin, isSubmitting }: LoginBoxProps) {
               <LuSend className="h-5 w-5" />
               Send a secret
             </button>
-            <details className="collapse collapse-arrow rounded-box bg-base-100 duration-300 ease-in-out">
+            <details className="collapse-arrow rounded-box bg-base-100 collapse duration-300 ease-in-out">
               <summary className="collapse-title min-h-0 px-4 py-3 font-medium">
                 Sign in as admin
               </summary>
@@ -100,7 +106,7 @@ function LoginBox({ mode, onLogin, isSubmitting }: LoginBoxProps) {
             </details>
           </div>
         ) : isKeycloakMode ? (
-          <button type="button" className="btn btn-accent w-full text-white ">
+          <button type="button" className="btn btn-accent w-full text-white">
             <LuKeyRound className="h-5 w-5" />
             Sign in with Keycloak
           </button>

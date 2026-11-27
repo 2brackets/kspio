@@ -25,10 +25,15 @@ export type CreateUserResponse = {
 }
 
 export function getUsers(role?: AdminUserRole): Promise<AdminUser[]> {
-    return apiClient.get<AdminUser[]>('/api/admin/users', role? {role} : undefined)
+  return apiClient.get<AdminUser[]>(
+    '/api/admin/users',
+    role ? { role } : undefined
+  )
 }
 
-export function createUser(request: CreateUserRequest): Promise<CreateUserResponse> {
+export function createUser(
+  request: CreateUserRequest
+): Promise<CreateUserResponse> {
   return apiClient.post<CreateUserResponse>('/api/admin/users', request)
 }
 
@@ -36,6 +41,6 @@ export function updateRole(userId: string, role: AdminUserRole): Promise<void> {
   return apiClient.patch(`/api/admin/users/${userId}/role`, { role })
 }
 
-export function deleteUser(userId: string): Promise<void> { 
+export function deleteUser(userId: string): Promise<void> {
   return apiClient.delete(`/api/admin/users/${userId}`)
 }

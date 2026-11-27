@@ -1,31 +1,38 @@
 import type { LoginResponse } from '../api/AuthApi'
 import UserAvatar from '../components/UserAvatar'
 import { useState } from 'react'
-import ProfileDialog, { type ProfileChange, } from '../components/dialogs/ProfileDialog'
-import { changePassword, deleteAccount, updateName, updateEmail } from '../api/AuthApi'
+import ProfileDialog, {
+  type ProfileChange,
+} from '../components/dialogs/ProfileDialog'
+import {
+  changePassword,
+  deleteAccount,
+  updateName,
+  updateEmail,
+} from '../api/AuthApi'
 import { ApiError } from '../api/ApiClient'
 import { LuKeyRound, LuPencil, LuTrash2 } from 'react-icons/lu'
 
 type ProfilePageProps = {
-    user: LoginResponse
-    onUserUpdate: (user: LoginResponse | null) => void
-    onToast: (message: string, type?: 'success' | 'error') => void
+  user: LoginResponse
+  onUserUpdate: (user: LoginResponse | null) => void
+  onToast: (message: string, type?: 'success' | 'error') => void
 }
 
 function ProfilePage({ user, onUserUpdate, onToast }: ProfilePageProps) {
   const [firstName, setFirstName] = useState(user.firstName ?? '')
   const [lastName, setLastName] = useState(user.lastName ?? '')
   const [email, setEmail] = useState(user.email)
-  const [selectedChange, setSelectedChange] = useState<ProfileChange | null>(null)
+  const [selectedChange, setSelectedChange] = useState<ProfileChange | null>(
+    null
+  )
   const [profileWarning, setProfileWarning] = useState<string | null>(null)
   const [currentPassword, setCurrentPassword] = useState('')
   const [newPassword, setNewPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [deleteConfirmed, setDeleteConfirmed] = useState(false)
 
-  const fullName = [user.firstName, user.lastName]
-    .filter(Boolean)
-    .join(' ')
+  const fullName = [user.firstName, user.lastName].filter(Boolean).join(' ')
 
   async function handleSaveProfile() {
     const newFirstName = firstName.trim()
@@ -101,7 +108,9 @@ function ProfilePage({ user, onUserUpdate, onToast }: ProfilePageProps) {
       setSelectedChange(null)
     } catch (error) {
       if (error instanceof ApiError && error.status === 400) {
-        setProfileWarning('Current password is incorrect or the new password is invalid.')
+        setProfileWarning(
+          'Current password is incorrect or the new password is invalid.'
+        )
       } else {
         setProfileWarning('Could not change your password. Please try again.')
       }
@@ -140,20 +149,20 @@ function ProfilePage({ user, onUserUpdate, onToast }: ProfilePageProps) {
 
   return (
     <main className="flex flex-1 items-center justify-center p-4">
-      <section className="card w-full max-w-md border border-base-300 bg-base-100 shadow-xl">
+      <section className="card border-base-300 bg-base-100 w-full max-w-md border shadow-xl">
         <div className="card-body items-center text-center">
           <UserAvatar
             firstName={user.firstName}
             lastName={user.lastName}
             size="LARGE"
           />
-          <p className="max-w-full break-all text-xs text-base-content/50">
+          <p className="text-base-content/50 max-w-full text-xs break-all">
             {user.id}
           </p>
           <h1 className="card-title">{fullName || 'Profile'}</h1>
-          <p className="text-sm text-base-content/70">{user.email}</p>
+          <p className="text-base-content/70 text-sm">{user.email}</p>
 
-          <div className="mt-2 rounded-box border border-base-300 px-4 py-2 text-sm">
+          <div className="rounded-box border-base-300 mt-2 border px-4 py-2 text-sm">
             <span className="font-semibold">{user.role}</span>
           </div>
 
@@ -185,7 +194,7 @@ function ProfilePage({ user, onUserUpdate, onToast }: ProfilePageProps) {
             </button>
             <button
               type="button"
-              className="btn border border-error/60 bg-base-100 text-error w-full"
+              className="btn border-error/60 bg-base-100 text-error w-full border"
               onClick={() => {
                 setProfileWarning(null)
                 setCurrentPassword('')

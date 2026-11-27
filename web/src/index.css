@@ -1,16 +1,18 @@
-@import "tailwindcss";
-@plugin "daisyui" {
-  themes: dark --default, light;
+@import 'tailwindcss';
+@plugin 'daisyui' {
+  themes:
+    dark --default,
+    light;
 }
 
-@plugin "daisyui/theme" {
-  name: "dark";
+@plugin 'daisyui/theme' {
+  name: 'dark';
   default: true;
   --color-accent: #e95420;
 }
 
-@plugin "daisyui/theme" {
-  name: "light";
+@plugin 'daisyui/theme' {
+  name: 'light';
   default: false;
   --color-accent: #e95420;
 }
@@ -81,5 +83,3 @@
   min-height: 0;
   padding: 0.25rem 0.5rem;
 }
-
-
