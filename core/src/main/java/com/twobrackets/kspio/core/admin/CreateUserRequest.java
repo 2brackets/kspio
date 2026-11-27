@@ -6,6 +6,14 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
+/**
+ * Request to create a new user.
+ *
+ * @param email the user's email address
+ * @param firstName the user's first name
+ * @param lastName the user's last name
+ * @param role the user's role
+ */
 public record CreateUserRequest(
         @NotBlank
         @Email

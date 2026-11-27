@@ -10,13 +10,24 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextRepository;
 
+/**
+ * Security configuration for the application.
+ */
 @Configuration
 public class SecurityConfig {
 
+    /**
+     * Configures the security filter chain.
+     *
+     * @param http the HttpSecurity object to configure
+     * @param securityContextRepository the security context repository
+     * @return the configured SecurityFilterChain
+     * @throws Exception if an error occurs during configuration
+     */
     @Bean
     SecurityFilterChain securityFilterChain(
-            HttpSecurity http,
-            SecurityContextRepository securityContextRepository) throws Exception {
+            final HttpSecurity http,
+            final SecurityContextRepository securityContextRepository) throws Exception {
         http.securityContext(context ->
                 context.securityContextRepository(securityContextRepository));
         http.authorizeHttpRequests(authorize -> authorize
@@ -33,11 +44,21 @@ public class SecurityConfig {
         return http.build();
     }
 
+    /**
+     * Creates a password encoder bean.
+     *
+     * @return a BCryptPasswordEncoder
+     */
     @Bean
     PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
+    /**
+     * Creates a security context repository bean.
+     *
+     * @return an HttpSessionSecurityContextRepository
+     */
     @Bean
     SecurityContextRepository securityContextRepository() {
         return new HttpSessionSecurityContextRepository();

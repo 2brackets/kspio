@@ -14,6 +14,9 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * REST controller for user authentication operations.
+ */
 @RestController
 @RequestMapping("/api/auth")
 public class LoginController {
@@ -21,13 +24,25 @@ public class LoginController {
     private final LoginService loginService;
     private final SecurityContextRepository securityContextRepository;
 
-    public LoginController(LoginService loginService, SecurityContextRepository securityContextRepository) {
+    /**
+     * Constructor for LoginController.
+     *
+     * @param loginService the login service
+     * @param securityContextRepository the security context repository
+     */
+    public LoginController(final LoginService loginService, final SecurityContextRepository securityContextRepository) {
         this.loginService = loginService;
         this.securityContextRepository = securityContextRepository;
     }
 
+    /**
+     * Gets the current authenticated user information.
+     *
+     * @param authentication the authentication object
+     * @return the authenticated user information
+     */
     @GetMapping("/me")
-    public ResponseEntity<LoginResponse> me(Authentication authentication) {
+    public ResponseEntity<LoginResponse> me(final Authentication authentication) {
         var userId = UUID.fromString(authentication.getName());
         var user = loginService.findById(userId);
 
@@ -48,11 +63,19 @@ public class LoginController {
                 ));
     }
 
+    /**
+     * Authenticates a user and creates a new session.
+     *
+     * @param loginRequest the login credentials
+     * @param servletRequest the HTTP servlet request
+     * @param servletResponse the HTTP servlet response
+     * @return the authenticated user information
+     */
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(
-            @RequestBody LoginRequest loginRequest,
-            HttpServletRequest servletRequest,
-            HttpServletResponse servletResponse) {
+            @RequestBody final LoginRequest loginRequest,
+            final HttpServletRequest servletRequest,
+            final HttpServletResponse servletResponse) {
         var user = loginService.authenticate(loginRequest.email(), loginRequest.password());
         if (user.isEmpty()) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
@@ -87,8 +110,14 @@ public class LoginController {
         return ResponseEntity.ok(loginResponse);
     }
 
+    /**
+     * Logs out the current user and invalidates the session.
+     *
+     * @param servletRequest the HTTP servlet request
+     * @return a ResponseEntity with no content
+     */
     @PostMapping("/logout")
-    public ResponseEntity<Void> logout(HttpServletRequest servletRequest) {
+    public ResponseEntity<Void> logout(final HttpServletRequest servletRequest) {
         SecurityContextHolder.clearContext();
         var session = servletRequest.getSession(false);
         if (session != null) {

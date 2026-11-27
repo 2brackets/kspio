@@ -10,20 +10,35 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 
+/**
+ * REST controller for user account management operations.
+ */
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
 
     private final UserService userService;
 
-    public UserController(UserService userService) {
+    /**
+     * Constructor for UserController.
+     *
+     * @param userService the user service
+     */
+    public UserController(final UserService userService) {
         this.userService = userService;
     }
 
+    /**
+     * Updates the authenticated user's name.
+     *
+     * @param updateNameRequest the name update request
+     * @param authentication the authentication object
+     * @return a ResponseEntity with no content
+     */
     @PatchMapping("/me")
     public ResponseEntity<Void> updateName(
-            @RequestBody UpdateNameRequest updateNameRequest,
-            Authentication authentication) {
+            @RequestBody final UpdateNameRequest updateNameRequest,
+            final Authentication authentication) {
         UUID userId = UUID.fromString(authentication.getName());
         userService.updateName(
                 userId,
@@ -32,10 +47,17 @@ public class UserController {
         return ResponseEntity.noContent().build();
     }
 
+    /**
+     * Updates the authenticated user's email.
+     *
+     * @param changeEmailRequest the email change request
+     * @param authentication the authentication object
+     * @return a ResponseEntity with no content on success, or conflict if email exists
+     */
     @PatchMapping("/me/email")
     public ResponseEntity<Void> updateEmail(
-            @Valid @RequestBody ChangeEmailRequest changeEmailRequest,
-            Authentication authentication) {
+            @Valid @RequestBody final ChangeEmailRequest changeEmailRequest,
+            final Authentication authentication) {
         UUID userId = UUID.fromString(authentication.getName());
         if (!userService.updateEmail(userId, changeEmailRequest.newEmail())) {
             return ResponseEntity.status(HttpStatus.CONFLICT).build();
@@ -43,11 +65,19 @@ public class UserController {
         return ResponseEntity.noContent().build();
     }
 
+    /**
+     * Changes the authenticated user's password.
+     *
+     * @param changePasswordRequest the password change request
+     * @param authentication the authentication object
+     * @param servletRequest the HTTP servlet request
+     * @return a ResponseEntity with no content on success, or bad request if password is invalid
+     */
     @PatchMapping("/me/password")
     public ResponseEntity<Void> changePassword(
-            @Valid @RequestBody ChangePasswordRequest changePasswordRequest,
-            Authentication authentication,
-            HttpServletRequest servletRequest) {
+            @Valid @RequestBody final ChangePasswordRequest changePasswordRequest,
+            final Authentication authentication,
+            final HttpServletRequest servletRequest) {
         UUID userId = UUID.fromString(authentication.getName());
 
         if (!userService.changePassword(
@@ -64,11 +94,20 @@ public class UserController {
         return ResponseEntity.noContent().build();
     }
 
+    /**
+     * Deletes the authenticated user's account.
+     *
+     * @param request the account deletion request
+     * @param authentication the authentication object
+     * @param servletRequest the HTTP servlet request
+     * @return a ResponseEntity with no content on success, unauthorized if password is invalid,
+     *         or conflict if user is the last admin
+     */
     @PostMapping("/me/delete")
     public ResponseEntity<Void> deleteAccount(
-            @Valid @RequestBody DeleteAccountRequest request,
-            Authentication authentication,
-            HttpServletRequest servletRequest) {
+            @Valid @RequestBody final DeleteAccountRequest request,
+            final Authentication authentication,
+            final HttpServletRequest servletRequest) {
         UUID userId = UUID.fromString(authentication.getName());
         DeleteAccountResult result =
                 userService.deleteAccount(userId, request.currentPassword());

@@ -12,6 +12,9 @@ import org.springframework.util.StringUtils;
 
 import java.util.Locale;
 
+/**
+ * Initializes an admin user on application startup if none exists.
+ */
 @Component
 public class AdminUserInitializer implements ApplicationRunner {
 
@@ -19,16 +22,28 @@ public class AdminUserInitializer implements ApplicationRunner {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public AdminUserInitializer(AuthProperties authProperties,
-                                UserRepository userRepository,
-                                PasswordEncoder passwordEncoder) {
+    /**
+     * Constructor for AdminUserInitializer.
+     *
+     * @param authProperties the authentication properties
+     * @param userRepository the user repository
+     * @param passwordEncoder the password encoder
+     */
+    public AdminUserInitializer(final AuthProperties authProperties,
+                                final UserRepository userRepository,
+                                final PasswordEncoder passwordEncoder) {
         this.authProperties = authProperties;
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
+    /**
+     * Runs the admin user initialization logic on application startup.
+     *
+     * @param args the application arguments
+     */
     @Override
-    public void run(@NonNull ApplicationArguments args) {
+    public void run(@NonNull final ApplicationArguments args) {
         if (authProperties.getMode() == AuthMode.KEYCLOAK || userRepository.count() > 0) {
             return;
         }

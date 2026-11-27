@@ -43,7 +43,16 @@ public class UserEntity {
     @Column(name = "last_login_at")
     private Instant lastLoginAt;
 
-    public UserEntity(String email, String firstName, String lastName, String passwordHash, Role role) {
+    /**
+     * Constructor for creating a new UserEntity.
+     *
+     * @param email the user's email address
+     * @param firstName the user's first name
+     * @param lastName the user's last name
+     * @param passwordHash the hashed password
+     * @param role the user's role
+     */
+    public UserEntity(final String email, final String firstName, final String lastName, final String passwordHash, final Role role) {
         this.email = email;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -51,31 +60,61 @@ public class UserEntity {
         this.role = role;
     }
 
+    /**
+     * Records the current time as the user's last login.
+     */
     public void recordSuccessfulLogin() {
         this.lastLoginAt = Instant.now();
     }
 
-    public void updateEmail(String email) {
+    /**
+     * Updates the user's email address.
+     *
+     * @param email the new email address
+     */
+    public void updateEmail(final String email) {
         this.email = email;
     }
 
-    public void updateName(String firstName, String lastName) {
+    /**
+     * Updates the user's name.
+     *
+     * @param firstName the new first name
+     * @param lastName the new last name
+     */
+    public void updateName(final String firstName, final String lastName) {
         this.firstName = firstName;
         this.lastName = lastName;
     }
 
-    public void updatePasswordHash(String passwordHash) {
+    /**
+     * Updates the user's password hash.
+     *
+     * @param passwordHash the new password hash
+     */
+    public void updatePasswordHash(final String passwordHash) {
         this.passwordHash = passwordHash;
     }
 
-    public void updateRole(Role role) {
+    /**
+     * Updates the user's role.
+     *
+     * @param role the new role
+     */
+    public void updateRole(final Role role) {
         this.role = role;
     }
 
+    /**
+     * Marks the user to require a password change on next login.
+     */
     public void requirePasswordChange() {
         this.mustChangePassword = true;
     }
 
+    /**
+     * Marks the user password change as completed.
+     */
     public void completePasswordChange() {
         this.mustChangePassword = false;
     }

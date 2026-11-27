@@ -8,9 +8,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.security.SecureRandom;
-import java.security.SecureRandom;
 import java.util.*;
 
+/**
+ * Service for administrative user management operations.
+ */
 @Service
 public class AdminService {
 
@@ -19,12 +21,25 @@ public class AdminService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public AdminService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    /**
+     * Constructor for AdminService.
+     *
+     * @param userRepository the user repository
+     * @param passwordEncoder the password encoder
+     */
+    public AdminService(final UserRepository userRepository, final PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
-    public Optional<CreateUserResponse> createUser(CreateUserRequest request) {
+    /**
+     * Creates a new user with a temporary password.
+     *
+     * @param request the user creation request
+     * @return an Optional containing the created user response and temporary password,
+     *         or empty if the email already exists
+     */
+    public Optional<CreateUserResponse> createUser(final CreateUserRequest request) {
         String email = request.email().trim().toLowerCase(Locale.ROOT);
 
         if (userRepository.findByEmailIgnoreCase(email).isPresent()) {
@@ -55,7 +70,13 @@ public class AdminService {
         ));
     }
 
-    public List<AdminUserResponse> listUsers(Role role) {
+    /**
+     * Lists all users, optionally filtered by role.
+     *
+     * @param role the role to filter by (optional)
+     * @return a list of user responses
+     */
+    public List<AdminUserResponse> listUsers(final Role role) {
         var users = role == null
                 ? userRepository.findAll()
                 : userRepository.findAllByRole(role);
@@ -67,8 +88,15 @@ public class AdminService {
                 .toList();
     }
 
+    /**
+     * Updates a user's role.
+     *
+     * @param userId the user's unique identifier
+     * @param newRole the new role
+     * @return the action result
+     */
     @Transactional
-    public AdminUserActionResult updateUserRole(UUID userId, Role newRole){
+    public AdminUserActionResult updateUserRole(final UUID userId, final Role newRole) {
         var user = userRepository.findById(userId).orElse(null);
         if (user == null) {
             return AdminUserActionResult.NOT_FOUND;
@@ -83,8 +111,14 @@ public class AdminService {
         return AdminUserActionResult.UPDATED;
     }
 
+    /**
+     * Deletes a user.
+     *
+     * @param userId the user's unique identifier
+     * @return the action result
+     */
     @Transactional
-    public AdminUserActionResult deleteUser(UUID userId) {
+    public AdminUserActionResult deleteUser(final UUID userId) {
         var user = userRepository.findById(userId).orElse(null);
         if (user == null) {
             return AdminUserActionResult.NOT_FOUND;
@@ -97,7 +131,13 @@ public class AdminService {
         return AdminUserActionResult.DELETED;
     }
 
-    private AdminUserResponse toResponse(UserEntity user) {
+    /**
+     * Converts a UserEntity to an AdminUserResponse.
+     *
+     * @param user the user entity
+     * @return the user response
+     */
+    private AdminUserResponse toResponse(final UserEntity user) {
         return new AdminUserResponse(
                 user.getId(),
                 user.getEmail(),
@@ -109,7 +149,13 @@ public class AdminService {
         );
     }
 
-    private String userSortKey(UserEntity user) {
+    /**
+     * Generates a sort key for a user based on their name or email.
+     *
+     * @param user the user entity
+     * @return the sort key
+     */
+    private String userSortKey(final UserEntity user) {
         String firstName = user.getFirstName() == null ? "" : user.getFirstName().trim();
         String lastName = user.getLastName() == null ? "" : user.getLastName().trim();
         String fullName = (firstName + " " + lastName).trim();
