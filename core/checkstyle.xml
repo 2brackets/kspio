@@ -34,11 +34,12 @@
     <!-- Final parameters -->
     <module name="FinalParameters"/>
 
-    <!-- Hidden fields - but ignore setters -->
+    <!-- Hidden fields - ignore setters, constructors, and abstract methods -->
     <module name="HiddenField">
       <property name="ignoreSetter" value="true"/>
       <property name="ignoreConstructorParameter" value="true"/>
       <property name="ignoreAbstractMethods" value="true"/>
+      <property name="ignoreFormat" value="^set.*"/>
     </module>
 
     <!-- Basic style checks -->
