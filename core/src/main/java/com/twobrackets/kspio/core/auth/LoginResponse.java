@@ -11,6 +11,7 @@ public record LoginResponse(
         String firstName,
         String lastName,
         Role role,
-        Instant createdAt
+        Instant createdAt,
+        boolean mustChangePassword
 ) {
 }

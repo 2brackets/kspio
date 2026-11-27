@@ -20,10 +20,15 @@ public class SecurityConfig {
         http.securityContext(context ->
                 context.securityContextRepository(securityContextRepository));
         http.authorizeHttpRequests(authorize -> authorize
+                .requestMatchers("/", "/index.html", "/assets/**", "/static/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/auth/config").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/auth/csrf").permitAll()
-                .anyRequest().authenticated()
+                .requestMatchers(HttpMethod.GET, "/api/auth/me").authenticated()
+                .requestMatchers(HttpMethod.POST, "/api/auth/logout").authenticated()
+                .requestMatchers(HttpMethod.PATCH, "/api/users/me/password").authenticated()
+                .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                .anyRequest().hasAnyRole("USER", "ADMIN")
         );
         return http.build();
     }

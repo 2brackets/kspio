@@ -46,7 +46,8 @@ public class UserController {
     @PatchMapping("/me/password")
     public ResponseEntity<Void> changePassword(
             @Valid @RequestBody ChangePasswordRequest changePasswordRequest,
-            Authentication authentication) {
+            Authentication authentication,
+            HttpServletRequest servletRequest) {
         UUID userId = UUID.fromString(authentication.getName());
 
         if (!userService.changePassword(
@@ -54,6 +55,11 @@ public class UserController {
                 changePasswordRequest.currentPassword(),
                 changePasswordRequest.newPassword())) {
             return ResponseEntity.badRequest().build();
+        }
+        SecurityContextHolder.clearContext();
+        var session = servletRequest.getSession(false);
+        if (session != null) {
+            session.invalidate();
         }
         return ResponseEntity.noContent().build();
     }

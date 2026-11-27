@@ -1,7 +1,8 @@
-import { LuLogOut, LuMenu, LuMoon, LuSettings, LuSun} from 'react-icons/lu'
+import { LuLogOut, LuMenu, LuMoon, LuSettings, LuSun, LuUsers, LuInfo } from 'react-icons/lu'
 import type { LoginResponse } from '../api/AuthApi'
 import UserAvatar from './UserAvatar'
 import { Link } from 'react-router-dom'
+import logo from '../assets/logo.png'
 
 type NavbarProps = {
   user: LoginResponse | null
@@ -15,9 +16,11 @@ function Navbar({ user, onLogout, logoutError }: NavbarProps) {
     <div className="navbar brand-surface shadow-sm">
         <div className="flex-1 pl-4 text-left">
             <a className="inline-flex items-center gap-2 text-xl font-bold">
-                <img src="/logo.png" 
-                    alt="Sendhush" 
-                    className="h-10 w-auto"/>
+                <Link to="/">
+                    <img src={logo} 
+                        alt="Sendhush" 
+                        className="h-10 w-auto"/>
+                </Link> 
             </a>
         </div>      
         <div className="flex flex-none items-center gap-4 pr-4">
@@ -42,14 +45,31 @@ function Navbar({ user, onLogout, logoutError }: NavbarProps) {
                             <LuSun className="h-4 w-4" />
                         </label>
                     </li>
+                    <div className="h-px bg-base-content/10 my-1" />
                     {user?.role === 'ADMIN' && (
-                        <li role="none">
-                            <button type="button" className="navbar-menu-item" role="menuitem">
-                                <LuSettings className="h-5 w-5" aria-hidden="true" />
-                                Settings
-                            </button>
-                        </li>
+                        <>
+                            <li role="none">
+                                <Link to="/admin/users" className="navbar-menu-item" role="menuitem">
+                                    <LuUsers  className="h-5 w-5" aria-hidden="true" />
+                                    User management
+                                </Link>
+                            </li>
+                            <li role="none">
+                                <Link to="/" className="navbar-menu-item" role="menuitem">
+                                    <LuSettings  className="h-5 w-5" aria-hidden="true" />
+                                    Settings
+                                </Link>
+                            </li>
+                            <div className="h-px bg-base-content/10 my-1" />
+                        </>
                     )}
+                    <li role="none">
+                        <Link to="/about" className="navbar-menu-item" role="menuitem">
+                            <LuInfo  className="h-5 w-5" aria-hidden="true" />
+                            About
+                        </Link>
+                    </li>
+                    <div className="h-px bg-base-content/10 my-1" />
                     {user && (
                         <li role="none">
                             <button

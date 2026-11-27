@@ -8,6 +8,9 @@ import { getCurrentUser, logout, type LoginResponse } from './api/AuthApi'
 import { ApiError } from './api/ApiClient'
 import AuthStatusBox from './components/AuthStatusBox'
 import ProfilePage from './page/ProfilePage'
+import UserManagementPage from './page/UserManagementPage'
+import AboutPage from './page/AboutPage'
+import ChangePasswordRequiredPage from './page/ChangePasswordRequiredPage'
 import { Toast } from './components/Toast'
 
 function App() {
@@ -95,7 +98,14 @@ function App() {
             path="/"
             element={
               user ? (
-                <Navigate to="/dashboard" replace />
+                user.mustChangePassword ? (
+                  <ChangePasswordRequiredPage
+                    user={user}
+                    onPasswordChanged={setUser}
+                  />
+                ) : (
+                  <Navigate to="/dashboard" replace />
+                )
               ) : (
                 <LoginPage onLoginSuccess={setUser} />
               )
@@ -104,7 +114,7 @@ function App() {
           <Route
             path="/dashboard"
             element={
-              user ? (
+              user && !user.mustChangePassword ? (
                 <DashboardPage user={user} />
               ) : (
                 <Navigate to="/" replace />
@@ -114,7 +124,7 @@ function App() {
           <Route
             path="/profile"
             element={
-              user ? (
+              user && !user.mustChangePassword ? (
                 <ProfilePage
                   user={user}
                   onUserUpdate={setUser}
@@ -126,6 +136,18 @@ function App() {
                 <Navigate to="/" replace />
               )
             }
+          />
+          <Route
+            path="/admin/users"
+            element={
+              user?.role === 'ADMIN' && !user.mustChangePassword
+                ? <UserManagementPage onToast={(message, type = 'success') => setToast({ message, type })} />
+                : <Navigate to="/" replace />
+            }
+          />
+          <Route
+            path="/about"
+            element={<AboutPage />}
           />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

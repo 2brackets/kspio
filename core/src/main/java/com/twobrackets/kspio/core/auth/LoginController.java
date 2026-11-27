@@ -43,7 +43,8 @@ public class LoginController {
                         currentUser.getFirstName(),
                         currentUser.getLastName(),
                         currentUser.getRole(),
-                        currentUser.getCreatedAt()
+                        currentUser.getCreatedAt(),
+                        currentUser.isMustChangePassword()
                 ));
     }
 
@@ -59,11 +60,13 @@ public class LoginController {
 
         var authenticatedUser = user.get();
 
+        String authority = authenticatedUser.isMustChangePassword()
+                ? "ROLE_PASSWORD_CHANGE_REQUIRED"
+                : "ROLE_" + authenticatedUser.getRole().name();
         var authentication = UsernamePasswordAuthenticationToken.authenticated(
                 authenticatedUser.getId().toString(),
                 null,
-                List.of(new SimpleGrantedAuthority(
-                        "ROLE_" + authenticatedUser.getRole().name()))
+                List.of(new SimpleGrantedAuthority(authority))
         );
 
         var context = SecurityContextHolder.createEmptyContext();
@@ -78,7 +81,8 @@ public class LoginController {
                 authenticatedUser.getFirstName(),
                 authenticatedUser.getLastName(),
                 authenticatedUser.getRole(),
-                authenticatedUser.getCreatedAt()
+                authenticatedUser.getCreatedAt(),
+                authenticatedUser.isMustChangePassword()
         );
         return ResponseEntity.ok(loginResponse);
     }

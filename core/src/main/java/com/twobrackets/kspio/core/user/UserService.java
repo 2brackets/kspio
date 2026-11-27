@@ -1,6 +1,5 @@
 package com.twobrackets.kspio.core.user;
 
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -51,6 +50,7 @@ public class UserService {
             return false;
         }
         user.updatePasswordHash(passwordEncoder.encode(newPassword));
+        user.completePasswordChange();
         userRepository.save(user);
         return true;
     }

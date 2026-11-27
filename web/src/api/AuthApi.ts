@@ -12,6 +12,7 @@ export type LoginResponse = {
     lastName: string | null,
     role: UserRole
     createdAt: string
+    mustChangePassword: boolean
 }
 
 export type UserRole = 'ADMIN' | 'USER'

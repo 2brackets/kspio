@@ -1,10 +1,11 @@
 import { LuGlobe, LuGithub, LuInstagram } from 'react-icons/lu'
+import bracketsLogo from '../assets/2brackets.png'
 
 function Footer() {
     return (
         <footer className="brand-surface flex flex-col items-center justify-center gap-4 px-6 py-6 sm:flex-row sm:justify-between">
         <aside className="flex items-center gap-3">
-          <img src="/2brackets.png" alt="2brackets" className="h-10 w-auto" />
+          <img src={bracketsLogo} alt="2brackets" className="h-10 w-auto" />
           <p>Copyright © {new Date().getFullYear()} - All right reserved</p>
         </aside>
         <nav>
