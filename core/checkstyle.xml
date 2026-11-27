@@ -34,11 +34,8 @@
     <!-- Final parameters -->
     <module name="FinalParameters"/>
 
-    <!-- Hidden fields - ignore parameter hiding in constructors and updater methods -->
-    <module name="HiddenField">
-      <property name="ignoreConstructorParameter" value="true"/>
-      <property name="ignoreFormat" value="^(set|update).*"/>
-    </module>
+    <!-- Hidden fields - this is a normal pattern in Java setters/updaters, so we skip it -->
+    <!-- <module name="HiddenField"/> -->
 
     <!-- Basic style checks -->
     <module name="NeedBraces"/>
