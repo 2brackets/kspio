@@ -4,10 +4,9 @@ import jakarta.validation.constraints.NotBlank;
 
 /**
  * Request to delete a user account.
- *
- * @param currentPassword the user's current password for verification
  */
 public record DeleteAccountRequest(
+        /** The user's current password for verification. */
         @NotBlank String currentPassword
 ) {
 }

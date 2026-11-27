@@ -5,10 +5,9 @@ import jakarta.validation.constraints.NotNull;
 
 /**
  * Request to update a user's role.
- *
- * @param role the new role for the user
  */
 public record UpdateUserRoleRequest(
+        /** The new role for the user. */
         @NotNull
         Role role
 ) {

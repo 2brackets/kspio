@@ -2,8 +2,9 @@ package com.twobrackets.kspio.core.auth;
 
 /**
  * Authentication configuration response.
- *
- * @param mode the current authentication mode
  */
-public record AuthConfigResponse(String mode) {
+public record AuthConfigResponse(
+        /** The current authentication mode. */
+        String mode
+) {
 }
