@@ -1,6 +1,8 @@
 name: Unit Tests
 
 on:
+  push:
+    branches: [main, develop]
   workflow_run:
     workflows: ["Lint"]
     types: [completed]
@@ -10,11 +12,9 @@ jobs:
   core:
     name: Core Tests
     runs-on: ubuntu-latest
-    if: github.event.workflow_run.conclusion == 'success'
+    if: github.event.workflow_run.conclusion == 'success' || github.event_name == 'push'
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.workflow_run.head_commit }}
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -29,11 +29,9 @@ jobs:
   web:
     name: Web Tests
     runs-on: ubuntu-latest
-    if: github.event.workflow_run.conclusion == 'success'
+    if: github.event.workflow_run.conclusion == 'success' || github.event_name == 'push'
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.workflow_run.head_commit }}
 
       - name: Setup Node
         uses: actions/setup-node@v4
